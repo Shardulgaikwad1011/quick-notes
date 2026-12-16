@@ -1,8 +1,8 @@
 # Quick Notes
 
-A small notes app: an Express API that keeps notes in a JSON file, and a page that lists, adds and deletes them with fetch(), without reloading.
+**Live app:** https://quick-notes-n2fy.onrender.com
 
-**Live app:** PASTE YOUR RENDER LINK HERE
+A small notes app: an Express API that keeps notes in a JSON file, and a page that lists, adds and deletes them with fetch(), without reloading.
 
 **Built for:** Workora Full Stack Development, Task 1 (Quick Note Application)
 
@@ -33,9 +33,9 @@ Every error comes back as JSON: `{ "error": "what went wrong" }`.
 
 ## How I checked it
 
-- `npm run check` runs check-api.mjs against the running server (add a URL to test the live app).
-- WRITE ONE OR TWO LINES ON WHAT ELSE YOU TESTED BY HAND.
+- Ran `npm run check` against my local server and the live Render URL; all 11 checks passed both times.
+- Tested by hand: added and deleted notes, tried an empty note, saved `<b>hi</b>` (shows as plain text), and checked the layout at phone width in DevTools.
 
 ## What this project taught me
 
-WRITE TWO OR THREE SENTENCES IN YOUR OWN WORDS: WHAT WAS NEW, WHAT WAS HARD, WHAT YOU WOULD DO NEXT.
+I learned how an Express server and a web page talk through a REST API using fetch(), and how to validate input on the server. The hardest part was getting the terminal to run in the correct folder. Next I would replace the JSON file with a real database so notes are not lost when the server restarts.
