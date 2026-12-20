@@ -9,9 +9,14 @@
 <body>
   <main class="wrap">
     <header class="top">
-      <h1>Quick Notes</h1>
-      <p class="muted" id="count">Loading notes...</p>
+      <div class="title">
+        <h1>Quick Notes</h1>
+        <p class="muted" id="count">Loading notes...</p>
+      </div>
+      <button type="button" id="theme" class="pill" aria-label="Switch to dark mode">Dark mode</button>
     </header>
+
+    <p class="banner" id="load-error" role="alert" hidden></p>
 
     <form id="note-form" class="composer" autocomplete="off">
       <label for="note-text" class="visually-hidden">New note</label>
@@ -23,8 +28,14 @@
       <p class="error" id="form-error" role="alert" hidden></p>
     </form>
 
+    <div class="search">
+      <label for="search" class="visually-hidden">Search notes</label>
+      <input type="search" id="search" placeholder="Search your notes" autocomplete="off">
+    </div>
+
     <ul id="notes" class="notes"></ul>
     <p class="empty" id="empty" hidden>No notes yet. Your first one will show up here.</p>
+    <p class="empty" id="no-match" hidden>No notes match your search.</p>
   </main>
   <script src="app.js"></script>
 </body>

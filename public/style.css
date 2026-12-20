@@ -1,15 +1,48 @@
-/* Quick Notes styles. The page layout and the form are done; TODO 5 is the notes themselves. */
-
 :root {
-  --bg: #f5f4fb;
+  --bg: #f2f5f7;
   --card: #ffffff;
-  --ink: #1d1b3a;
-  --muted: #67648a;
-  --line: #e3e1f0;
-  --accent: #4f46e5;
-  --accent-dark: #4338ca;
+  --ink: #14222b;
+  --muted: #566872;
+  --line: #d8e0e5;
+  --accent: #0f766e;
+  --accent-dark: #0b5c56;
+  --on-accent: #ffffff;
   --danger: #b42318;
+  --danger-bg: #fdecea;
+  --focus: rgba(15, 118, 110, 0.28);
   --radius: 14px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1418;
+    --card: #152028;
+    --ink: #e7eff3;
+    --muted: #98aab5;
+    --line: #263742;
+    --accent: #2cc5b4;
+    --accent-dark: #53d8c9;
+    --on-accent: #06201d;
+    --danger: #ff8f85;
+    --danger-bg: #3a1b19;
+    --focus: rgba(44, 197, 180, 0.3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1418;
+  --card: #152028;
+  --ink: #e7eff3;
+  --muted: #98aab5;
+  --line: #263742;
+  --accent: #2cc5b4;
+  --accent-dark: #53d8c9;
+  --on-accent: #06201d;
+  --danger: #ff8f85;
+  --danger-bg: #3a1b19;
+  --focus: rgba(44, 197, 180, 0.3);
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -22,43 +55,132 @@ body {
   line-height: 1.5;
 }
 
-.wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
 
-.top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-h1 { margin: 0; font-size: 1.8rem; letter-spacing: -0.02em; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+h1 { margin: 0; font-size: 1.9rem; font-weight: 750; letter-spacing: -0.02em; }
 .muted { color: var(--muted); margin: 0; font-size: 0.9rem; }
+
+button { font: inherit; cursor: pointer; border-radius: 10px; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.pill {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.pill:hover { border-color: var(--accent); }
 
 .composer {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 14px;
-  box-shadow: 0 1px 2px rgba(29, 27, 58, 0.05);
 }
-.composer:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15); }
+.composer:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
 textarea { width: 100%; min-height: 72px; border: 0; outline: none; resize: vertical; font: inherit; color: inherit; background: transparent; }
 .composer-row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
 
-button { font: inherit; cursor: pointer; border-radius: 10px; }
-#save { background: var(--accent); color: #fff; border: 0; padding: 8px 16px; font-weight: 600; }
-#save:hover { background: var(--accent-dark); }
-#save:focus-visible { outline: 3px solid rgba(79, 70, 229, 0.35); outline-offset: 2px; }
-#save:disabled { opacity: 0.6; cursor: wait; }
+#save, .primary { background: var(--accent); color: var(--on-accent); border: 0; padding: 8px 16px; font-weight: 600; }
+#save:hover, .primary:hover { background: var(--accent-dark); }
+#save:disabled, .primary:disabled { opacity: 0.6; cursor: wait; }
 
 .error { color: var(--danger); margin: 8px 0 0; font-size: 0.9rem; }
+.banner {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+}
 .empty { text-align: center; color: var(--muted); margin-top: 40px; }
+
+.search { margin: 18px 0 16px; }
+.search input {
+  width: 100%;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.search input:focus { border-color: var(--accent); }
+
+.notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.note p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.note-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.note-actions { display: flex; gap: 6px; }
+.note-actions button {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 5px 12px;
+  font-size: 0.8rem;
+}
+.note-actions button:hover { border-color: var(--accent); }
+.note-actions .primary { background: var(--accent); color: var(--on-accent); border: 0; font-weight: 600; }
+.note-actions .primary:hover { background: var(--accent-dark); }
+.note-actions .delete:hover { color: var(--danger); border-color: var(--danger); background: var(--danger-bg); }
+
+.edit-box {
+  width: 100%;
+  min-height: 96px;
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+.edit-box:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
+.note .error { margin: 0; }
 
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-/* TODO 5: style the notes and make the page work on a phone.
-   - .notes is the <ul>: remove the bullets and lay the notes out in a grid, for example
-     display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px;
-   - .note is one card: background, border, rounded corners and padding, like .composer.
-   - .note p: keep the line breaks people typed (white-space: pre-wrap) and break very long
-     words (overflow-wrap: anywhere) so they never push past the card.
-   - .note-meta holds the time and the Delete button: put them on one line, small and muted.
-   - Add a @media (max-width: 480px) rule with smaller padding, then test the page at 375 px wide
-     (in Chrome: F12, then the phone icon). */
+@media (max-width: 480px) {
+  .wrap { padding: 20px 14px 48px; }
+  h1 { font-size: 1.5rem; }
+  .composer { padding: 12px; }
+  .notes { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pill, .note-actions button, #save { transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
+}
